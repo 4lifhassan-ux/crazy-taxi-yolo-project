@@ -1,0 +1,18 @@
+# Videos
+*.mp4
+
+# Raw dataset
+images/
+
+# Full training dataset
+dataset/images/
+dataset/labels/
+
+# Temporary tools
+Yolo_Label/
+squashfs-root/
+YoloLabel-Linux-x64.AppImage
+
+# Python cache
+__pycache__/
+*.pyc

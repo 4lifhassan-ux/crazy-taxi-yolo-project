@@ -1,0 +1,11 @@
+path: /workspaces/ml_2026/src/dataset
+
+train: images/train
+val: images/val
+
+nc: 3
+
+names:
+  - human
+  - bus
+  - semi
