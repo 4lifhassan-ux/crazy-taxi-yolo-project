@@ -33,11 +33,9 @@ Dataset statistics:
 
 Classes:
 
-\`\`\`text
 0 = human
 1 = bus
 2 = semi
-\`\`\`
 
 ---
 
@@ -78,7 +76,6 @@ Class-specific performance:
 
 ## Repository Structure
 
-\`\`\`text
 dataset/
 ├── data.yaml
 
@@ -86,7 +83,6 @@ training_runs/
 ├── epoch10/
 ├── epoch25/
 └── epoch100/
-\`\`\`
 
 ---
 
