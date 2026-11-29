@@ -16,3 +16,15 @@ YoloLabel-Linux-x64.AppImage
 # Python cache
 __pycache__/
 *.pyc
+
+# Misc course files
+YOLO_example.py
+assignment_4_cnn.py
+circle_detect.py
+ml_demos.py
+
+# Sample images
+sample_*.png
+
+# Downloaded pretrained model
+yolov8n.pt
