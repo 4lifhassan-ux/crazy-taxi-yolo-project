@@ -183,6 +183,10 @@ training_runs/
 ├── epoch10/
 ├── epoch25/
 └── epoch100/
+
+raspberry_pi/
+├── camera_publisher.py
+└── yolo_subscriber.py
 ```
 
 ---
