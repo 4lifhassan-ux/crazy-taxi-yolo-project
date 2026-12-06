@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project trains and deploys a custom YOLOv8 object detection model inspired by the Crazy Taxi game environment.
+This project trains and deploys a custom YOLOv8n object detection model inspired by the Crazy Taxi game environment.
 
 The model detects three classes:
 
@@ -10,7 +10,7 @@ The model detects three classes:
 - Bus
 - Semi
 
-The final system runs on a Raspberry Pi using ROS 2 and a USB camera. Camera frames are published through ROS 2, received by a YOLO inference node, and saved with bounding-box annotations.
+The completed system runs on a Raspberry Pi 4 using ROS 2 and a USB camera. Camera frames are published through ROS 2, received by a YOLO inference node, and saved with bounding-box annotations.
 
 ---
 
@@ -86,17 +86,17 @@ Although the final training run was configured for a maximum of 100 epochs, earl
 
 ## Raspberry Pi Deployment
 
-The Raspberry Pi deployment and ROS 2 integration are maintained through a companion deployment repository created by the project partner.
+Deployment was successfully completed on a Raspberry Pi 4 running Ubuntu 22.04 and ROS 2 Humble.
 
 The deployment environment consists of:
 
 - Raspberry Pi 4
 - Ubuntu 22.04
 - ROS 2 Humble
-- USB camera
+- USB Camera
 - Ultralytics YOLO
 
-The deployment implementation includes two ROS 2 nodes.
+The deployment implementation uses two ROS 2 nodes.
 
 ### Camera Publisher
 
@@ -104,9 +104,9 @@ The deployment implementation includes two ROS 2 nodes.
 
 Responsibilities:
 
-- Captures images from a USB camera.
-- Saves captured JPEG frames locally.
-- Publishes compressed image messages on:
+- Captures images from a USB camera
+- Saves captured JPEG frames locally
+- Publishes compressed image messages on
 
 ```text
 /camera/image_raw/compressed
@@ -118,10 +118,10 @@ Responsibilities:
 
 Responsibilities:
 
-- Subscribes to the camera topic.
-- Loads the trained `best.pt` checkpoint produced by this repository.
-- Runs YOLO inference on incoming images.
-- Saves annotated images with bounding boxes and confidence scores.
+- Subscribes to the camera topic
+- Loads the trained `best.pt` checkpoint
+- Runs YOLO inference on incoming images
+- Saves annotated images with bounding boxes and confidence scores
 
 System architecture:
 
@@ -145,7 +145,45 @@ The deployment workflow uses the trained `best.pt` checkpoint generated from thi
 2 = semi
 ```
 
-The final demonstration uses the Raspberry Pi camera system to capture images and perform live inference against the project model. Detection results are saved locally and used for the final project demonstration video and presentation.
+---
+
+## Demonstration Results
+
+The deployed system was successfully demonstrated using a Raspberry Pi, ROS 2, a USB camera, and the trained YOLOv8n model.
+
+The camera was pointed at test images provided for the final project demonstration. The system successfully:
+
+- Captured images using the USB camera
+- Published images through ROS 2
+- Performed YOLO inference using the trained checkpoint
+- Generated annotated outputs
+- Correctly detected all three target classes
+
+
+Representative deployment outputs are available in:
+
+```text
+demo_results/
+```
+
+---
+
+## Observations and Challenges
+
+During deployment testing, some images initially produced weaker detections than expected.
+
+Investigation revealed that the demonstration images were laminated and reflected overhead lighting. These reflections introduced glare that affected camera capture quality and reduced detection confidence for certain bus and semi images.
+
+After adjusting camera placement and viewing angle to reduce reflections:
+
+- Detection performance improved significantly
+- Bus detections became more reliable
+- Semi detections became more reliable
+- All three target classes were successfully detected
+
+An additional observation was that a small number of SUVs containing rear-mounted spare tires were occasionally classified as buses due to similar visual features.
+
+These observations highlight the importance of image quality, viewing angle, and lighting conditions during real-world inference.
 
 ---
 
@@ -173,6 +211,26 @@ ros2 topic info /camera/image_raw/compressed --verbose
 
 ---
 
+## Companion Deployment Repository
+
+The Raspberry Pi deployment environment, ROS 2 implementation, camera integration, deployment documentation, and demonstration artifacts are maintained in the companion repository:
+
+```text
+https://github.com/kolkohhh/AI-Topics
+```
+
+This repository contains:
+
+- ROS 2 deployment scripts
+- Raspberry Pi setup documentation
+- Camera integration workflow
+- Deployment verification procedures
+- Companion project documentation
+
+Together, both repositories form the complete Crazy Taxi YOLO deployment project.
+
+---
+
 ## Repository Structure
 
 ```text
@@ -181,12 +239,20 @@ dataset/
 
 training_runs/
 ├── epoch10/
-├── epoch25/
-└── epoch100/
+├── epoch100/
+└── epoch25/
 
 raspberry_pi/
 ├── camera_publisher.py
 └── yolo_subscriber.py
+
+demo_results/
+├── frame1_detection.jpg
+├── frame2_detection.jpg
+├── frame3_detection.jpg
+├── frame4_detection.jpg
+├── frame5_detection.jpg
+└── frame6_detection.jpg
 ```
 
 ---
@@ -198,11 +264,11 @@ raspberry_pi/
 - Dataset creation and preparation
 - Video segmentation and frame extraction
 - Manual image annotation
-- Train and validation dataset generation
-- YOLOv8 training experiments
+- Training and validation dataset generation
+- YOLOv8n training experiments
 - Model evaluation and convergence analysis
 - Selection of the final trained checkpoint
-- Repository maintenance and documentation
+
 
 ### Ismael Castillo
 
@@ -213,11 +279,21 @@ raspberry_pi/
 - YOLO inference subscriber node
 - Deployment workflow documentation
 - Demonstration environment setup
+- Creator of companion repository
 
 ---
 
-## Final Demonstration
+## Project Outcome
 
-The final system is evaluated by running the Raspberry Pi deployment and pointing the attached camera toward test images provided for the project demonstration.
+The project successfully achieved its objective of training and deploying a custom YOLO object detection model on a Raspberry Pi robotic platform.
 
-The camera captures images, publishes them through ROS 2, performs YOLO inference using the trained checkpoint, and saves annotated detection results. The resulting detection output is used for the final demonstration video and presentation.
+The completed system:
+
+- Trains a custom YOLO model using Crazy Taxi gameplay data
+- Deploys the model on a Raspberry Pi using ROS 2
+- Captures images through a USB camera
+- Performs real-time object detection
+- Generates annotated outputs
+- Successfully detects humans, buses, and semis during demonstration testing
+
+The final system was demonstrated successfully and produced annotated detections for all required project classes.
